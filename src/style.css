@@ -14,7 +14,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--hitam);
   background:
     radial-gradient(circle at 0% 0%, rgba(218, 217, 251, 0.95), transparent 42%),
@@ -45,7 +45,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/200/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
   opacity: 0.16;
   mix-blend-mode: multiply;
   pointer-events: none;
@@ -197,11 +197,12 @@ input:focus, select:focus { outline: 2px solid var(--biru); outline-offset: 1px;
 button {
   padding: 8px 14px;
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--biru);
   color: #fff;
   font-size: 0.9rem;
   font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
 }
 button:hover { opacity: 0.9; }
@@ -222,20 +223,12 @@ button.bahaya { background: var(--merah); }
 .logo { display: flex; align-items: center; gap: 10px; }
 .logo b { display: block; font-size: 1.3rem; }
 .logo small { color: rgba(23, 22, 27, 0.5); }
-.logo-ikon {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--lime);
-  color: var(--hitam);
-  font-weight: 800;
-}
+
 #menu { display: grid; gap: 6px; }
 .menu {
   text-align: left;
-  padding: 10px 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
   background: transparent;
   color: var(--hitam);
   font-size: 0.95rem;
@@ -305,7 +298,7 @@ form .error, .baris-tombol { grid-column: 1 / -1; }
 .baris-tombol { display: flex; flex-wrap: wrap; gap: 8px; }
 .baris-atas { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
 .baris-atas h3 { margin: 0; }
-.tautan { background: transparent; color: var(--biru); padding: 4px 8px; }
+.tautan { background: transparent; color: var(--biru); padding: 4px 10px; }
 .tautan:hover { background: var(--lavender); opacity: 1; }
 .error { color: var(--merah); margin: 0; font-size: 0.9rem; font-weight: 600; }
 .kosong { color: rgba(23, 22, 27, 0.55); text-align: center; margin: 16px 0; }
@@ -347,14 +340,13 @@ li.kosong { margin: 8px 0; }
 .p-Sedang.prio { background: #fff3d6; color: #8a5a00; }
 .p-Tinggi.prio { background: #fde8e8; color: var(--merah); }
 
-/* Tombol aksi: kecil, berbentuk pil, ada ikon */
+/* Tombol aksi: kecil, berbentuk pil, solid, tanpa ikon */
 .aksi { display: flex; flex-wrap: wrap; align-self: center; align-items: center; gap: 6px; }
 
 .aksi button {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
+  padding: 6px 14px;
   border: 1px solid transparent;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -370,10 +362,10 @@ li.kosong { margin: 8px 0; }
 
 .aksi button[data-aksi="status"] { background: var(--lime); color: var(--hitam); }
 .aksi button[data-aksi="status"]:hover { background: var(--hitam); color: var(--lime); }
-.aksi button[data-aksi="edit"] { background: var(--lavender); color: var(--biru); }
-.aksi button[data-aksi="edit"]:hover { background: var(--biru); color: #fff; }
-.aksi button[data-aksi="hapus"] { background: #fde8e8; color: var(--merah); }
-.aksi button[data-aksi="hapus"]:hover { background: var(--merah); color: #fff; }
+.aksi button[data-aksi="edit"] { background: var(--biru); color: var(--putih); }
+.aksi button[data-aksi="edit"]:hover { background: var(--hitam); color: var(--putih); }
+.aksi button[data-aksi="hapus"] { background: var(--merah); color: var(--putih); }
+.aksi button[data-aksi="hapus"]:hover { background: #8e1919; color: var(--putih); }
 
 /* Statistik: grafik lingkaran */
 .donat-wadah { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 20px; }
