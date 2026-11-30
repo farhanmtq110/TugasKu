@@ -12,7 +12,6 @@
     />
   </head>
   <body>
-    <!-- Halaman cover -->
     <section id="halaman-cover" class="cover">
       <div class="hias hias-lingkaran"></div>
       <div class="hias hias-cincin"></div>
@@ -21,7 +20,7 @@
       <div class="cover-isi">
         <span class="cover-chip">Catatan Tugas Kuliah</span>
         <h1 id="cover-nama"></h1>
-        <p>Kelola semua deadline tugas kuliahmu di satu tempat.</p>
+        <p>Catat tugas kuliahmu, jangan sampai ada yang terlewat.</p>
         <button type="button" id="tombol-mulai">Mulai</button>
         <div class="cover-fitur">
           <span class="pil">Deadline</span>
@@ -33,7 +32,6 @@
       </div>
     </section>
 
-    <!-- Aplikasi -->
     <div class="app" id="halaman-app" hidden>
       <aside class="sisi">
         <div class="logo">
@@ -54,10 +52,9 @@
           <span id="tanggal-hari-ini"></span>
         </div>
 
-        <!-- Halaman: Dashboard -->
         <section class="halaman" id="hal-dashboard">
           <div class="banner">
-            <h2>Halo, Farhan!</h2>
+            <h2 id="sapaan-nama">Halo, Farhan!</h2>
             <p id="ringkas"></p>
             <button type="button" class="tombol-banner" data-ke="tugas">+ Tambah Tugas</button>
             <div class="progres"><div id="bar"></div></div>
@@ -78,7 +75,6 @@
           </div>
         </section>
 
-        <!-- Halaman: Tugas -->
         <section class="halaman" id="hal-tugas" hidden>
           <div class="kartu">
             <h3 id="judul-form">Tambah Tugas</h3>
@@ -127,12 +123,10 @@
           </div>
         </section>
 
-        <!-- Halaman: Agenda -->
         <section class="halaman" id="hal-agenda" hidden>
           <div id="agenda"></div>
         </section>
 
-        <!-- Halaman: Statistik -->
         <section class="halaman" id="hal-statistik" hidden>
           <div class="statistik">
             <div class="stat s2"><span id="st2-terlambat">0</span><small>Terlambat</small></div>
@@ -155,7 +149,6 @@
           </div>
         </section>
 
-        <!-- Halaman: Tentang -->
         <section class="halaman" id="hal-tentang" hidden>
           <div class="kartu">
             <h3>Tentang TugasKu</h3>
@@ -210,8 +203,24 @@
 
       <aside class="kanan">
         <div class="profil">
-          <div class="avatar">F</div>
-          <b>Farhan</b>
+          <div class="avatar" id="profil-avatar">F</div>
+          <div class="nama-wadah">
+            <input
+              type="text"
+              id="input-nama"
+              class="input-nama"
+              value="Farhan"
+              placeholder="Ketik namamu..."
+              aria-label="Nama Pengguna"
+              title="Klik untuk mengganti nama"
+            />
+            <button type="button" id="btn-edit-nama" class="tombol-edit-nama" title="Ubah nama" aria-label="Ubah nama">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                <path d="m15 5 4 4"/>
+              </svg>
+            </button>
+          </div>
           <small>Mahasiswa Informatika</small>
         </div>
         <div>
