@@ -6,45 +6,224 @@
     <title>TugasKu</title>
   </head>
   <body>
-    <main class="wadah">
-      <header>
-        <h1 id="nama-app"></h1>
-        <small id="versi-app"></small>
-      </header>
+    <!-- Halaman cover -->
+    <section id="halaman-cover" class="cover">
+      <div class="hias hias-lingkaran"></div>
+      <div class="hias hias-cincin"></div>
+      <div class="hias hias-kotak"></div>
 
-      <section class="kartu">
-        <h2 id="judul-form">Tambah Tugas</h2>
-        <form id="form-tugas" novalidate>
-          <label>Judul
-            <input id="judul" type="text" placeholder="Contoh: Laporan Basis Data" />
-          </label>
-          <label>Mata Kuliah
-            <input id="matkul" type="text" placeholder="Contoh: Basis Data" />
-          </label>
-          <label>Deadline
-            <input id="deadline" type="date" />
-          </label>
-          <p id="pesan-error" class="error" hidden></p>
-          <div class="baris-tombol">
-            <button type="submit" id="tombol-simpan">Tambah</button>
-            <button type="button" id="tombol-batal" class="sekunder" hidden>Batal</button>
-          </div>
-        </form>
-      </section>
-
-      <section class="kartu">
-        <div class="baris-atas">
-          <h2>Daftar Tugas</h2>
-          <select id="filter" aria-label="Filter status">
-            <option value="Semua">Semua</option>
-            <option value="Belum Selesai">Belum Selesai</option>
-            <option value="Selesai">Selesai</option>
-          </select>
+      <div class="cover-isi">
+        <span class="cover-chip">Catatan Tugas Kuliah</span>
+        <h1 id="cover-nama"></h1>
+        <p>Catat tugas kuliahmu, jangan sampai ada yang terlewat.</p>
+        <button type="button" id="tombol-mulai">Mulai</button>
+        <div class="cover-fitur">
+          <span class="pil">Deadline</span>
+          <span class="pil">Prioritas</span>
+          <span class="pil">Agenda</span>
+          <span class="pil">Statistik</span>
         </div>
-        <p id="kosong" class="kosong">Belum ada tugas.</p>
-        <ul id="daftar-tugas"></ul>
-      </section>
-    </main>
+        <small id="cover-versi"></small>
+      </div>
+    </section>
+
+    <!-- Aplikasi -->
+    <div class="app" id="halaman-app" hidden>
+      <aside class="sisi">
+        <div class="logo">
+          <span class="logo-ikon">✓</span>
+          <div><b id="nama-app"></b><small id="versi-app"></small></div>
+        </div>
+        <nav id="menu">
+          <button class="menu aktif" data-halaman="dashboard">Dashboard</button>
+          <button class="menu" data-halaman="tugas">Tugas</button>
+          <button class="menu" data-halaman="agenda">Agenda</button>
+          <button class="menu" data-halaman="statistik">Statistik</button>
+          <button class="menu" data-halaman="tentang">Tentang</button>
+        </nav>
+      </aside>
+
+      <main class="tengah">
+        <div class="atas">
+          <input id="cari" type="search" placeholder="Cari tugas atau mata kuliah..." />
+          <span id="tanggal-hari-ini"></span>
+        </div>
+
+        <!-- Halaman: Dashboard -->
+        <section class="halaman" id="hal-dashboard">
+          <div class="banner">
+            <h2>Halo, Farhan!</h2>
+            <p id="ringkas"></p>
+            <button type="button" class="tombol-banner" data-ke="tugas">+ Tambah Tugas</button>
+            <div class="progres"><div id="bar"></div></div>
+          </div>
+
+          <div class="statistik">
+            <div class="stat s1"><span id="st-total">0</span><small>Total Tugas</small></div>
+            <div class="stat s2"><span id="st-belum">0</span><small>Belum Selesai</small></div>
+            <div class="stat s3"><span id="st-selesai">0</span><small>Selesai</small></div>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-atas">
+              <h3>Tugas Terdekat</h3>
+              <button type="button" class="tautan" data-ke="tugas">Lihat semua</button>
+            </div>
+            <ul id="dash-terdekat"></ul>
+          </div>
+        </section>
+
+        <!-- Halaman: Tugas -->
+        <section class="halaman" id="hal-tugas" hidden>
+          <div class="kartu">
+            <h3 id="judul-form">Tambah Tugas</h3>
+            <form id="form-tugas" novalidate>
+              <label>Judul
+                <input id="judul" type="text" placeholder="Contoh: Laporan Basis Data" />
+              </label>
+              <label>Mata Kuliah
+                <input id="matkul" type="text" placeholder="Contoh: Basis Data" />
+              </label>
+              <label>Deadline
+                <input id="deadline" type="date" />
+              </label>
+              <label>Prioritas
+                <select id="prioritas">
+                  <option value="Rendah">Rendah</option>
+                  <option value="Sedang" selected>Sedang</option>
+                  <option value="Tinggi">Tinggi</option>
+                </select>
+              </label>
+              <p id="pesan-error" class="error" hidden></p>
+              <div class="baris-tombol">
+                <button type="submit" id="tombol-simpan">Tambah</button>
+                <button type="button" id="tombol-batal" class="sekunder" hidden>Batal</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="kartu">
+            <div class="baris-atas">
+              <h3>Daftar Tugas</h3>
+              <select id="urut" aria-label="Urutkan">
+                <option value="deadline">Deadline terdekat</option>
+                <option value="prioritas">Prioritas tertinggi</option>
+                <option value="terbaru">Terbaru</option>
+                <option value="judul">Judul A-Z</option>
+              </select>
+            </div>
+            <div class="chips" id="filter-chip">
+              <button type="button" class="chip aktif" data-filter="Semua">Semua</button>
+              <button type="button" class="chip" data-filter="Belum Selesai">Belum Selesai</button>
+              <button type="button" class="chip" data-filter="Selesai">Selesai</button>
+            </div>
+            <p id="kosong" class="kosong">Belum ada tugas.</p>
+            <ul id="daftar-tugas"></ul>
+          </div>
+        </section>
+
+        <!-- Halaman: Agenda -->
+        <section class="halaman" id="hal-agenda" hidden>
+          <div id="agenda"></div>
+        </section>
+
+        <!-- Halaman: Statistik -->
+        <section class="halaman" id="hal-statistik" hidden>
+          <div class="statistik">
+            <div class="stat s2"><span id="st2-terlambat">0</span><small>Terlambat</small></div>
+            <div class="stat s1"><span id="st2-hariini">0</span><small>Deadline Hari Ini</small></div>
+            <div class="stat s3"><span id="st2-progres">0%</span><small>Progres Total</small></div>
+          </div>
+          <div class="grid-2">
+            <div class="kartu">
+              <h3>Progres Keseluruhan</h3>
+              <div id="stat-progres"></div>
+            </div>
+            <div class="kartu">
+              <h3>Belum Selesai per Prioritas</h3>
+              <div id="stat-prioritas"></div>
+            </div>
+          </div>
+          <div class="kartu">
+            <h3>Progres per Mata Kuliah</h3>
+            <div id="stat-matkul"></div>
+          </div>
+        </section>
+
+        <!-- Halaman: Tentang -->
+        <section class="halaman" id="hal-tentang" hidden>
+          <div class="kartu">
+            <h3>Tentang TugasKu</h3>
+            <p class="teks">
+              TugasKu adalah aplikasi web untuk mencatat dan memantau tugas kuliah, dibuat dengan
+              TypeScript dan Vite. Data tersimpan di browser (localStorage), jadi tidak hilang saat halaman di-refresh.
+            </p>
+            <pre class="kode" id="env-info"></pre>
+          </div>
+
+          <div class="tek-grid">
+            <div class="kartu tek">
+              <h4>Git dan GitHub</h4>
+              <p>Git mencatat riwayat perubahan kode (commit), serta memungkinkan kerja di banyak branch lalu menggabungkannya (merge). GitHub adalah tempat menyimpan repo online dan membuka Pull Request.</p>
+            </div>
+            <div class="kartu tek">
+              <h4>npm</h4>
+              <p>Pengelola paket untuk Node.js. Dipakai untuk memasang library lewat <code>npm install</code> dan menjalankan script seperti <code>npm run dev</code> dan <code>npm run build</code>, yang diatur di <code>package.json</code>.</p>
+            </div>
+                        <div class="kartu tek">
+              <h4>dependencies, devDependencies, dan versi</h4>
+              <p><code>dependencies</code> adalah paket yang dibutuhkan aplikasi saat berjalan, sedangkan <code>devDependencies</code> hanya dipakai saat pengembangan, seperti <code>typescript</code> dan <code>vite</code>. Versi mengikuti semantic versioning MAJOR.MINOR.PATCH: MAJOR berubah kalau ada perubahan yang tidak kompatibel, MINOR untuk fitur baru, dan PATCH untuk perbaikan bug. Tanda <code>^1.2.3</code> boleh naik sampai 1.x.x terbaru, <code>~1.2.3</code> hanya naik sampai 1.2.x, dan tanpa tanda berarti versi persis.</p>
+            </div>
+            <div class="kartu tek">
+              <h4>TypeScript</h4>
+              <p>JavaScript yang ditambah tipe data, sehingga salah tipe ketahuan sebelum aplikasi dijalankan. Kodenya diterjemahkan menjadi JavaScript supaya bisa dibaca browser.</p>
+            </div>
+            <div class="kartu tek">
+              <h4>Vite</h4>
+              <p>Alat pengembangan yang menyediakan server cepat saat coding, dan saat build menggabungkan serta mengoptimalkan semua file menjadi folder <code>dist/</code>.</p>
+            </div>
+            <div class="kartu tek">
+              <h4>File .env</h4>
+              <p>Menyimpan pengaturan di luar kode, misalnya nama dan versi aplikasi. File <code>.env</code> tidak di-push ke GitHub, hanya contohnya (<code>.env.example</code>). Variabel berawalan <code>VITE_</code> ikut terlihat di browser, jadi jangan simpan password atau API key.</p>
+            </div>
+            <div class="kartu tek">
+              <h4>Compiler, transpiler, bundler</h4>
+              <p><b>Compiler</b> menerjemahkan kode ke bentuk lain. <b>Transpiler</b> menerjemahkan antar bahasa sejenis, misalnya TypeScript ke JavaScript. <b>Bundler</b> menggabungkan banyak file menjadi sedikit file yang dioptimalkan, dan ini dilakukan Vite saat build.</p>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <h3>Data</h3>
+            <p class="teks">Simpan cadangan tugasmu sebagai file JSON, atau hapus semua data dari browser ini.</p>
+            <div class="baris-tombol">
+              <button type="button" id="btn-ekspor">Ekspor Data (JSON)</button>
+              <button type="button" id="btn-hapus-semua" class="bahaya">Hapus Semua Data</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="kanan">
+        <div class="profil">
+          <div class="avatar">F</div>
+          <b>Farhan</b>
+          <small>Mahasiswa Informatika</small>
+        </div>
+        <div>
+          <div class="kal-kepala">
+            <button type="button" id="kal-prev" class="sekunder">‹</button>
+            <b id="kal-judul"></b>
+            <button type="button" id="kal-next" class="sekunder">›</button>
+          </div>
+          <div id="kal-grid"></div>
+        </div>
+        <div>
+          <h3>Pengingat</h3>
+          <ul id="pengingat"></ul>
+        </div>
+      </aside>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
