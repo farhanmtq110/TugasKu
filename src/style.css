@@ -221,8 +221,18 @@ button.bahaya { background: var(--merah); }
   box-shadow: 0 4px 16px rgba(55, 96, 249, 0.07);
 }
 .logo { display: flex; align-items: center; gap: 10px; }
-.logo b { display: block; font-size: 1.3rem; }
-.logo small { color: rgba(23, 22, 27, 0.5); }
+.logo b {
+  display: inline-block;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, var(--hitam) 20%, var(--biru) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.logo small { display: block; color: rgba(23, 22, 27, 0.5); }
 
 #menu { display: grid; gap: 6px; }
 .menu {
