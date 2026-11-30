@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TugasKu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <!-- Halaman cover -->
@@ -31,7 +37,6 @@
     <div class="app" id="halaman-app" hidden>
       <aside class="sisi">
         <div class="logo">
-          <span class="logo-ikon">✓</span>
           <div><b id="nama-app"></b><small id="versi-app"></small></div>
         </div>
         <nav id="menu">
@@ -170,7 +175,7 @@
               <h4>npm</h4>
               <p>Pengelola paket untuk Node.js. Dipakai untuk memasang library lewat <code>npm install</code> dan menjalankan script seperti <code>npm run dev</code> dan <code>npm run build</code>, yang diatur di <code>package.json</code>.</p>
             </div>
-                        <div class="kartu tek">
+            <div class="kartu tek">
               <h4>dependencies, devDependencies, dan versi</h4>
               <p><code>dependencies</code> adalah paket yang dibutuhkan aplikasi saat berjalan, sedangkan <code>devDependencies</code> hanya dipakai saat pengembangan, seperti <code>typescript</code> dan <code>vite</code>. Versi mengikuti semantic versioning MAJOR.MINOR.PATCH: MAJOR berubah kalau ada perubahan yang tidak kompatibel, MINOR untuk fitur baru, dan PATCH untuk perbaikan bug. Tanda <code>^1.2.3</code> boleh naik sampai 1.x.x terbaru, <code>~1.2.3</code> hanya naik sampai 1.2.x, dan tanpa tanda berarti versi persis.</p>
             </div>
