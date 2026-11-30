@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TugasKu</title>
+  </head>
+  <body>
+    <main class="wadah">
+      <header>
+        <h1 id="nama-app"></h1>
+        <small id="versi-app"></small>
+      </header>
+
+      <section class="kartu">
+        <h2 id="judul-form">Tambah Tugas</h2>
+        <form id="form-tugas" novalidate>
+          <label>Judul
+            <input id="judul" type="text" placeholder="Contoh: Laporan Basis Data" />
+          </label>
+          <label>Mata Kuliah
+            <input id="matkul" type="text" placeholder="Contoh: Basis Data" />
+          </label>
+          <label>Deadline
+            <input id="deadline" type="date" />
+          </label>
+          <p id="pesan-error" class="error" hidden></p>
+          <div class="baris-tombol">
+            <button type="submit" id="tombol-simpan">Tambah</button>
+            <button type="button" id="tombol-batal" class="sekunder" hidden>Batal</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="kartu">
+        <div class="baris-atas">
+          <h2>Daftar Tugas</h2>
+          <select id="filter" aria-label="Filter status">
+            <option value="Semua">Semua</option>
+            <option value="Belum Selesai">Belum Selesai</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+        <p id="kosong" class="kosong">Belum ada tugas.</p>
+        <ul id="daftar-tugas"></ul>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
